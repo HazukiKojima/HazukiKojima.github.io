@@ -159,6 +159,13 @@ body {
     border-top: 1px solid var(--profile-line);
 }
 
+.profile-strengths li > span { line-height: 1.7; }
+.profile-strengths b {
+    font-weight: 700;
+}
+.achievement-year li > span:last-child { font-weight: 700; }
+.achievement-year small, .achievement-year .round { font-weight: 400; }
+
 .achievement-year small {
     display: block;
     color: var(--profile-muted);
@@ -166,23 +173,28 @@ body {
 }
 
 .achievement-badge {
-    padding: 3px 0;
+    padding: 5px 0;
     border-radius: 6px;
     text-align: center;
-    font-size: .85em;
-    font-weight: 700;
-    color: #5141a0;
-    background: #eeeafd;
+    font-size: .95em;
+    font-weight: 800;
+    line-height: 1.3;
+    color: #fff;
+    background: #5941ac;
 }
 
 .achievement-badge.rank {
-    color: #805100;
-    background: #fff1c2;
+    color: #422900;
+    background: #ffc642;
+}
+
+.achievement-badge.silver {
+    color: #192b46;
+    background: #c5d1e1;
 }
 
 .achievement-badge.entry {
-    color: #18549b;
-    background: #e5f1ff;
+    background: #185bb2;
 }
 
 .profile-strengths strong {
@@ -340,11 +352,12 @@ main h2::before {
 
 .work-index {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 14px;
 }
 
 .work-index a {
+    grid-column: span 2;
     background: white;
     border: 1px solid var(--line);
     border-radius: 14px;
@@ -371,7 +384,30 @@ main h2::before {
     line-height: 1.45;
 }
 
-.work-index span::after { content: "↓"; color: var(--purple); }
+.work-index .featured {
+    grid-column: span 3;
+    border-color: #c9c1ea;
+    font-size: clamp(18px, 1.8vw, 24px);
+}
+.work-index .featured span {
+    justify-content: flex-start;
+    gap: 10px;
+}
+.featured-label {
+    display: block;
+    width: fit-content;
+    flex: none;
+    padding: 4px 10px;
+    border-radius: 7px;
+    background: var(--purple);
+    color: white;
+    font-size: 15px;
+    line-height: 1.4;
+    font-weight: 700;
+}
+.featured-label::before { content: "★"; margin-right: 5px; color: #ffdc79; }
+.project-title .featured-label { margin-bottom: 8px; }
+.work-index span::after { content: "↓"; color: var(--purple); margin-left: auto; }
 .work-index a:hover { border-color: var(--purple); color: var(--purple); }
 section { margin-top: 42px; }
 
@@ -456,8 +492,21 @@ section { margin-top: 42px; }
 
 .stat {
     flex: 1;
+    min-width: 0;
     font-size: 15px;
     color: var(--muted);
+}
+
+.wishlist-additions {
+    display: block;
+    width: min(100%, 287px);
+    height: auto;
+    margin-top: 6px;
+    border-radius: 4px;
+}
+
+@media (max-width: 520px) {
+    .stats { flex-direction: column; }
 }
 
 .stat strong {
@@ -482,7 +531,10 @@ section { margin-top: 42px; }
 }
 
 .project-link small { font-weight: 500; }
-.project-link--drive { background: #146852; }
+.project-link--drive, .project-link--release { background: #146852; }
+.project-link--steam {
+    background: #175c83;
+}
 .project-link:hover { background: var(--ink); }
 
 .project-awards {
@@ -518,8 +570,29 @@ section { margin-top: 42px; }
         "media title"
         "media summary"
         "media overview"
+        "links links"
         "awards awards"
         "info info";
+}
+#skymission {
+    grid-template-areas:
+        "media title"
+        "media summary"
+        "media overview"
+        "links links"
+        "info info";
+}
+#skymission .project-links { --columns: 2; }
+:is(#vengeance, #skymission) .project-links {
+    grid-area: links;
+    display: grid;
+    grid-template-columns: repeat(var(--columns, 3), minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 6px;
+}
+:is(#vengeance, #skymission) .project-link { padding: 12px 8px; }
+@media (max-width: 760px) {
+    :is(#vengeance, #skymission) .project-links { grid-template-columns: 1fr; }
 }
 #vengeance > .project-awards { grid-area: awards; }
 
@@ -548,7 +621,43 @@ section { margin-top: 42px; }
 
 .project-box p { margin: 0 0 8px; }
 .project-box p:last-child { margin-bottom: 0; }
-.project-box p strong { color: var(--muted); }
+.project-facts {
+    border-collapse: collapse;
+    width: 100%;
+    table-layout: fixed;
+    font-size: clamp(17px, 1.5vw, 19px);
+    line-height: 1.55;
+}
+.project-facts tr + tr { border-top: 1px solid var(--line); }
+.project-facts th, .project-facts td {
+    text-align: left;
+    padding: 11px 0;
+    vertical-align: middle;
+}
+.project-facts th {
+    width: 7.6em;
+    font-size: .94em;
+    color: var(--muted);
+    white-space: nowrap;
+}
+.project-facts svg {
+    width: 1.2em;
+    height: 1.2em;
+    margin-right: 6px;
+    vertical-align: -.23em;
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.project-facts td { font-weight: 550; }
+.project-facts .date { white-space: nowrap; }
+@media (max-width: 430px) {
+    .project-facts th, .project-facts td { display: block; width: 100%; }
+    .project-facts th { padding-bottom: 2px; }
+    .project-facts td { padding-top: 0; }
+}
 .project-box h4:not(:first-child), .project-scope {
     margin-top: 18px;
     padding-top: 16px;
@@ -572,10 +681,18 @@ section { margin-top: 42px; }
 }
 
 .project-highlights li:first-child { padding-top: 0; }
-.project-highlights strong { color: var(--ink); }
+.project-highlights strong {
+    display: block;
+    border-left: 4px solid var(--accent);
+    padding-left: 10px;
+    color: var(--ink);
+    font-size: 1.05em;
+    line-height: 1.4;
+}
 .project-highlights p {
-    margin-top: 4px;
-    color: var(--muted);
+    margin-top: 8px;
+    color: var(--ink);
+    font-weight: 500;
     line-height: 1.65;
 }
 
@@ -595,7 +712,6 @@ section { margin-top: 42px; }
 .back-link { justify-self: end; grid-column: 1 / -1; }
 
 @media (max-width: 960px) {
-    .work-index { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .main-project, #vengeance {
         display: flex;
         flex-direction: column;
@@ -611,6 +727,9 @@ section { margin-top: 42px; }
     .profile { margin-bottom: 30px; }
     .work-index { grid-template-columns: 1fr; gap: 8px; }
     .work-index a { display: grid; grid-template-columns: 30% 1fr; align-items: center; }
+    .work-index a, .work-index .featured { grid-column: 1; }
+    .work-index .featured { display: block; position: relative; }
+    .work-index .featured-label { position: absolute; top: 10px; left: 10px; }
     .work-index span { padding: 8px; }
     section { margin-top: 28px; }
     .main-project { padding: 16px; border-radius: 16px; }
@@ -638,7 +757,7 @@ section { margin-top: 42px; }
         </div>
         <div>
             <p class="profile-education">
-                <strong>バンタンゲームアカデミー 専門部</strong><br>
+                <strong>バンタンゲームアカデミー専門部 <span style="white-space: nowrap">福岡校</span></strong><br>
                 ゲーム学部 / ゲームプログラマー専攻 2年次<br>
                 2028年卒業予定
             </p>
@@ -661,15 +780,15 @@ section { margin-top: 42px; }
             <ul class="profile-strengths">
                 <li>
                     <strong><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>技術力</strong>
-                    <span>UE5で操作感を追求。<br>DX12で描画基盤から実装。</span>
+                    <span><b>UE5</b>で操作感を追求。<br><b>DX12</b>で描画基盤から実装。</span>
                 </li>
                 <li class="challenge">
                     <strong><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 22V3c6-4 10 4 16 0v11c-6 4-10-4-16 0"/></svg>挑戦</strong>
-                    <span>ゲームジャムに3回参加。<br>東京ゲームショウ2026に出展。</span>
+                    <span>ゲームジャムに<b>3回参加</b>。<br><b>東京ゲームショウ2026</b>に出展。</span>
                 </li>
                 <li class="persistence">
                     <strong><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 12C9 8 8 7 6 7a5 5 0 0 0 0 10c4 0 8-10 12-10a5 5 0 0 1 0 10c-2 0-3-1-6-5Z"/></svg>継続力</strong>
-                    <span>極真空手を10年間継続。<br>培った粘り強さを制作にも。</span>
+                    <span>極真空手を<b>10年間</b>継続。<br>培った<b>粘り強さ</b>を制作にも。</span>
                 </li>
             </ul>
         </div>
@@ -679,8 +798,8 @@ section { margin-top: 42px; }
                 <div class="achievement-year">
                     <h3>1年次</h3>
                     <ul>
-                        <li><span class="achievement-badge rank">1位</span><span>学内ゲーム制作審査会（第1〜3回）</span></li>
-                        <li><span class="achievement-badge rank">2位</span><span>学内ゲーム制作審査会（第4回）</span></li>
+                        <li><span class="achievement-badge rank">1位</span><span>学内ゲーム制作審査会<span class="round">（第1〜3回）</span></span></li>
+                        <li><span class="achievement-badge silver">2位</span><span>学内ゲーム制作審査会<span class="round">（第4回）</span></span></li>
                         <li><span class="achievement-badge entry">参加</span><span>Siv3D ゲームジャム<small>バンダイナムコスタジオ杯 2025</small></span></li>
                         <li><span class="achievement-badge entry">参加</span><span>第25回 UE5ぷちコン ゲームジャム</span></li>
                     </ul>
@@ -703,11 +822,11 @@ section { margin-top: 42px; }
 <main>
 <h2 id="works">作品一覧</h2>
 <nav class="work-index" aria-label="作品一覧">
-    <a href="#vengeance"><img src="images/地雷系女子、復讐します.png" alt="" loading="lazy"><span>地雷系女子、復讐します</span></a>
-    <a href="#skymission"><img src="images/SkyMission.png" alt="" loading="lazy"><span>SkyMission</span></a>
-    <a href="#moon-waltz"><img src="images/MoonWaltz.png" alt="" loading="lazy"><span>Moon Waltz</span></a>
-    <a href="#devil-survival"><img src="images/DevilSurvival.png" alt="" loading="lazy"><span>Devil Survival</span></a>
-    <a href="#silent-mare"><img src="images/SilentMare.png" alt="" loading="lazy"><span>Silent Mare</span></a>
+    <a class="featured" href="#vengeance"><img src="images/vengeance-thumbnail.png" alt="" loading="lazy"><span><b class="featured-label">代表作</b>地雷系女子、復讐します (UE5)</span></a>
+    <a class="featured" href="#skymission"><img src="images/skymission-thumbnail.png" alt="" loading="lazy"><span><b class="featured-label">代表作</b>SkyMission (DX12)</span></a>
+    <a href="#moon-waltz"><img src="images/MoonWaltz.png" alt="" loading="lazy"><span>Moon Waltz (DX12)</span></a>
+    <a href="#devil-survival"><img src="images/DevilSurvival.png" alt="" loading="lazy"><span>Devil Survival (UE5)</span></a>
+    <a href="#silent-mare"><img src="images/SilentMare.png" alt="" loading="lazy"><span>Silent Mare (UE5)</span></a>
 </nav>
 
 <section>
@@ -717,6 +836,7 @@ section { margin-top: 42px; }
     <div class="main-project" id="vengeance">
 
         <h3 class="project-title">
+            <span class="featured-label">代表作</span>
             地雷系女子、復讐します
         </h3>
 
@@ -735,19 +855,19 @@ section { margin-top: 42px; }
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowfullscreen
             ></iframe>
-            <a href="https://youtu.be/MlO8VYV750M" aria-label="地雷系女子、復讐しますをYouTubeで見る">YouTubeで見る ↗</a>
         </div>
 
         <div class="project-overview">
             <div class="project-overview-main">
                 <div class="stats">
                     <div class="stat">
-                        <strong>3,500+</strong>
+                        <strong>4000+</strong>
                         Wishlist
+                        <img class="wishlist-additions" src="images/wishlist-additions.png" alt="Steamウィッシュリスト累計追加数 4,428件" width="287" height="34">
                     </div>
                     <div class="stat">
-                        <strong>1,500,000+</strong>
-                        SNS総再生数
+                        <strong>150万+</strong>
+                        SNS総再生回数
                     </div>
                 </div>
 
@@ -756,16 +876,19 @@ section { margin-top: 42px; }
                     <span class="tech">C++</span>
                     <span class="tech">Steam</span>
                 </div>
-
-                <div class="project-links">
-                    <a class="project-link project-link--github" href="https://github.com/HazukiKojima/Jirai-kei-Girl-Vengeance" target="_blank" rel="noopener noreferrer">
-                        GitHub <small>担当コード</small>
-                    </a>
-                    <a class="project-link project-link--drive" href="https://drive.google.com/drive/folders/1hubuDaj_3Q5TH_BMIwMOSfau-Os3BsWU?usp=drive_link" target="_blank" rel="noopener noreferrer">
-                        Google Drive <small>実行ファイル（.exe）</small>
-                    </a>
-                </div>
             </div>
+        </div>
+
+        <div class="project-links">
+            <a class="project-link project-link--steam" href="https://store.steampowered.com/app/4491090/" target="_blank" rel="noopener noreferrer">
+                Steamストアで見る <span aria-hidden="true">↗</span>
+            </a>
+            <a class="project-link project-link--github" href="https://github.com/HazukiKojima/Jirai-kei-Girl-Vengeance" target="_blank" rel="noopener noreferrer">
+                GitHub <small>担当コード</small>
+            </a>
+            <a class="project-link project-link--drive" href="https://drive.google.com/drive/folders/1hubuDaj_3Q5TH_BMIwMOSfau-Os3BsWU?usp=drive_link" target="_blank" rel="noopener noreferrer">
+                Google Drive <small>実行ファイル（.exe）</small>
+            </a>
         </div>
             <aside class="project-awards" aria-label="出展・参加実績">
                 <span class="project-awards-label">出展・参加実績</span>
@@ -782,10 +905,24 @@ section { margin-top: 42px; }
 
             <div class="project-box">
                 <h4>基本情報</h4>
-                <p><strong>ジャンル：</strong> 3Dアクションゲーム</p>
-                <p><strong>開発環境：</strong> Unreal Engine 5 / C++</p>
-                <p><strong>制作期間：</strong> 2026年2月～2026年9月</p>
-                <p><strong>制作形態：</strong> チーム制作</p>
+                <table class="project-facts" aria-label="基本情報">
+                    <tr>
+                        <th scope="row"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6h10q3 0 4 5l1 6q-1 5-6-1H8q-5 6-6 1l1-6q1-5 4-5ZM6 11h4m-2-2v4m7-1h.1m2-2h.1"/></svg>ジャンル</th>
+                        <td>3Dアクションゲーム</td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v13H3zM12 17v4m-5 0h10"/></svg>開発環境</th>
+                        <td>Unreal Engine 5 / C++</td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v16H3zM7 3v4m10-4v4M3 10h18"/></svg>制作期間</th>
+                        <td><span class="date">2026年2月</span>～<span class="date">2026年9月</span></td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21a8 6 0 0 1 16 0"/></svg>制作形態</th>
+                        <td>チーム制作</td>
+                    </tr>
+                </table>
                 <div class="project-scope">
                     <h5 class="project-scope-title">担当範囲</h5>
                     <ul>
@@ -825,7 +962,7 @@ section { margin-top: 42px; }
                         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M7 16l5-6 3 3 6-8m-5 0h5v5"/></svg>
                         <div>
                             <strong>SNSでの作品プロモーション</strong>
-                            <p>開発を主導しながらSNSで作品を紹介。総再生数は150万回を超え、Steamのウィッシュリスト登録は3,500件以上に達しました。</p>
+                            <p>開発を主導しながらSNSで作品を紹介。総再生数は150万回を超え、Steamのウィッシュリスト登録数は画像取得時点で4,156件でした。</p>
                         </div>
                     </li>
                 </ul>
@@ -845,25 +982,22 @@ section { margin-top: 42px; }
 
     <div class="main-project" id="skymission">
 
-    <h3 class="project-title">SkyMission</h3>
+    <h3 class="project-title"><span class="featured-label">代表作</span>SkyMission</h3>
 
     <p class="project-subtitle">
-        DirectX 12で描画基盤から制作した、海と空を舞台にした3Dフライトアクション。<br>
-        紫電改を操縦し、敵機との空戦から空母への対艦攻撃まで、
-        一連の迎撃ミッションに挑みます。
+        DirectX 12で描画基盤から開発した3Dフライトアクションゲーム。
     </p>
 
-<div class="project-media">
-    <iframe
-        src="https://www.youtube.com/embed/D5bDo5ZaPs4"
-        title="SkyMission プレイ動画"
-        referrerpolicy="strict-origin-when-cross-origin"
-        loading="lazy"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowfullscreen
-    ></iframe>
-            <a href="https://youtu.be/D5bDo5ZaPs4" aria-label="SkyMissionをYouTubeで見る">YouTubeで見る ↗</a>
-        </div>
+    <div class="project-media">
+        <iframe
+            src="https://www.youtube.com/embed/D5bDo5ZaPs4"
+            title="SkyMission プレイ動画"
+            referrerpolicy="strict-origin-when-cross-origin"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+        ></iframe>
+    </div>
 
     <div class="project-overview project-overview--skymission">
         <div class="project-overview-main">
@@ -877,16 +1011,6 @@ section { margin-top: 42px; }
             </div>
 
             <div class="project-overview-actions">
-                <div class="project-links">
-                    <a
-                        class="project-link project-link--github"
-                        href="https://github.com/HazukiKojima/SkyMission"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        GitHub <small>ソースコード</small>
-                    </a>
-                </div>
                 <aside class="project-awards project-awards--single" aria-label="採用実績">
                     <span class="project-awards-label">採用実績</span>
                     <ul><li><strong>RE:DOX採用</strong></li></ul>
@@ -895,52 +1019,49 @@ section { margin-top: 42px; }
         </div>
     </div>
 
+    <div class="project-links">
+        <a
+            class="project-link project-link--github"
+            href="https://github.com/HazukiKojima/SkyMission"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            GitHub <small>ソースコード</small>
+        </a>
+        <a class="project-link project-link--release" href="https://github.com/HazukiKojima/SkyMission/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">
+            GitHub Releases <small>実行ファイル v1.0.0 ↗</small>
+        </a>
+    </div>
+
     <div class="project-info-grid">
 
         <div class="project-box">
             <h4>基本情報</h4>
+            <table class="project-facts" aria-label="基本情報">
+                <tr>
+                    <th scope="row"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6h10q3 0 4 5l1 6q-1 5-6-1H8q-5 6-6 1l1-6q1-5 4-5ZM6 11h4m-2-2v4m7-1h.1m2-2h.1"/></svg>ジャンル</th>
+                    <td>3Dフライトアクション</td>
+                </tr>
+                <tr>
+                    <th scope="row"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v13H3zM12 17v4m-5 0h10"/></svg>開発環境</th>
+                    <td>DirectX 12 / C++20 / HLSL / C#（Native AOT）</td>
+                </tr>
+                <tr>
+                    <th scope="row"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v16H3zM7 3v4m10-4v4M3 10h18"/></svg>制作期間</th>
+                    <td><span class="date">2026年6月</span>～<span class="date">2026年12月</span></td>
+                </tr>
+                <tr>
+                    <th scope="row"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l4 2"/></svg>実作業日数</th>
+                    <td>80日</td>
+                </tr>
+                <tr>
+                    <th scope="row"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21a8 6 0 0 1 16 0"/></svg>制作形態</th>
+                    <td>個人制作</td>
+                </tr>
+            </table>
 
-            <p>
-                <strong>ジャンル：</strong>
-                3Dフライトアクション
-            </p>
-
-            <p>
-                <strong>開発環境：</strong>
-                C++20 / DirectX 12 / HLSL / C#（Native AOT）
-            </p>
-
-            <p>
-                <strong>制作期間：</strong>
-                2026年6月～2026年12月
-            </p>
-            <p><strong>実作業日数：</strong> 80日</p>
-
-            <p>
-                <strong>制作形態：</strong>
-                個人制作
-            </p>
-
-            <h4>ゲーム内容</h4>
-                <ul>
-                <li>
-                    紫電改の操縦と、機関砲による敵機との空戦
-                </li>
-                <li>
-                    目標選択・ロックオン・未来位置照準・
-                    誘導ミサイルによる対艦攻撃
-                </li>
-                <li>
-                    哨戒機の迎撃、空母攻撃、増援との交戦へ進むミッション
-                </li>
-                <li>
-                    戦闘HUD、着弾・撃破エフェクト、
-                    字幕・音声付きのカメラ演出
-                </li>
-                <li>
-                    タイトルから勝敗判定、再挑戦までのゲーム進行
-                </li>
-            </ul>
+            <h4>ゲーム概要</h4>
+            <p>1945年の太平洋を舞台に、紫電改を操り、基地に迫る敵艦隊を単機で迎え撃つ。空戦と対艦攻撃を繰り広げる迎撃ミッションに挑みます。</p>
         </div>
 
         <div class="project-box">
@@ -1031,10 +1152,24 @@ section { margin-top: 42px; }
 
             <div class="project-box">
                 <h4>基本情報</h4>
-                <p><strong>ジャンル：</strong> 3D弾幕回避ゲーム</p>
-                <p><strong>開発環境：</strong> DirectX 12 / C++</p>
-                <p><strong>制作期間：</strong> 2025年12月～2026年1月</p>
-                <p><strong>制作形態：</strong> 個人制作</p>
+                <table class="project-facts" aria-label="基本情報">
+                    <tr>
+                        <th scope="row"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6h10q3 0 4 5l1 6q-1 5-6-1H8q-5 6-6 1l1-6q1-5 4-5ZM6 11h4m-2-2v4m7-1h.1m2-2h.1"/></svg>ジャンル</th>
+                        <td>3D弾幕回避ゲーム</td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v13H3zM12 17v4m-5 0h10"/></svg>開発環境</th>
+                        <td>DirectX 12 / C++</td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v16H3zM7 3v4m10-4v4M3 10h18"/></svg>制作期間</th>
+                        <td><span class="date">2025年12月</span>～<span class="date">2026年1月</span></td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21a8 6 0 0 1 16 0"/></svg>制作形態</th>
+                        <td>個人制作</td>
+                    </tr>
+                </table>
             </div>
 
 
@@ -1117,10 +1252,24 @@ section { margin-top: 42px; }
 
             <div class="project-box">
                 <h4>基本情報</h4>
-                <p><strong>ジャンル：</strong> シミュレーションサバイバル</p>
-                <p><strong>開発環境：</strong> Unreal Engine 5 / C++</p>
-                <p><strong>制作期間：</strong> 2026年1月～2026年2月</p>
-                <p><strong>制作形態：</strong> 個人制作</p>
+                <table class="project-facts" aria-label="基本情報">
+                    <tr>
+                        <th scope="row"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6h10q3 0 4 5l1 6q-1 5-6-1H8q-5 6-6 1l1-6q1-5 4-5ZM6 11h4m-2-2v4m7-1h.1m2-2h.1"/></svg>ジャンル</th>
+                        <td>シミュレーションサバイバル</td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v13H3zM12 17v4m-5 0h10"/></svg>開発環境</th>
+                        <td>Unreal Engine 5 / C++</td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v16H3zM7 3v4m10-4v4M3 10h18"/></svg>制作期間</th>
+                        <td><span class="date">2026年1月</span>～<span class="date">2026年2月</span></td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21a8 6 0 0 1 16 0"/></svg>制作形態</th>
+                        <td>個人制作</td>
+                    </tr>
+                </table>
             </div>
 
 
@@ -1201,11 +1350,28 @@ section { margin-top: 42px; }
 
             <div class="project-box">
                 <h4>基本情報</h4>
-                <p><strong>ジャンル：</strong> ホラーゲーム</p>
-                <p><strong>開発環境：</strong> Unreal Engine 5</p>
-                <p><strong>制作期間：</strong> 2025年11月～2025年11月</p>
-                <p><strong>制作形態：</strong> 個人制作</p>
-                <p><strong>ステータス：</strong> Steam公開予定</p>
+                <table class="project-facts" aria-label="基本情報">
+                    <tr>
+                        <th scope="row"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6h10q3 0 4 5l1 6q-1 5-6-1H8q-5 6-6 1l1-6q1-5 4-5ZM6 11h4m-2-2v4m7-1h.1m2-2h.1"/></svg>ジャンル</th>
+                        <td>ホラーゲーム</td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v13H3zM12 17v4m-5 0h10"/></svg>開発環境</th>
+                        <td>Unreal Engine 5</td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v16H3zM7 3v4m10-4v4M3 10h18"/></svg>制作期間</th>
+                        <td><span class="date">2025年11月</span>～<span class="date">2025年11月</span></td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21a8 6 0 0 1 16 0"/></svg>制作形態</th>
+                        <td>個人制作</td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 22V4q4-3 8 0t7 0v10q-4 3-7 0t-8 0"/></svg>ステータス</th>
+                        <td>Steam公開予定</td>
+                    </tr>
+                </table>
             </div>
 
 
